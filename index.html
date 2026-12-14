@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShareBill — Chia tiền rõ ràng, vui vẻ dài lâu</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#718096;--line:#e8edf4;--brand:#6558e8;--brand2:#8b7cf6;--green:#159b72;--red:#dc5b68;--amber:#d18a24;--shadow:0 12px 34px rgba(31,45,78,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}
+.sidebar{background:#17182d;color:#fff;padding:25px 17px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.7px;padding:0 9px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#887aff,#5c50dc);display:grid;place-items:center;font-size:20px}.side-label{font-size:11px;color:#8f91ad;text-transform:uppercase;letter-spacing:1.3px;padding:0 11px;margin-bottom:6px}.nav{display:grid;gap:5px}.nav button{background:transparent;color:#b9bad0;text-align:left;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:12px}.nav button.active,.nav button:hover{background:#2b2b49;color:#fff}.nav .ico{width:19px;text-align:center;font-size:17px}.sidebar-foot{margin-top:auto;background:#242541;border:1px solid #343554;padding:14px;border-radius:14px;color:#c9c9dc;font-size:12px}.sidebar-foot b{display:block;color:white;font-size:13px;margin-bottom:4px}
+.main{min-width:0;padding:27px clamp(18px,4vw,48px) 55px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.crumb{font-size:13px;color:var(--muted)}.top-actions{display:flex;align-items:center;gap:10px}.avatar{width:37px;height:37px;border-radius:50%;background:#e9e7ff;color:#5145c8;display:grid;place-items:center;font-weight:800}.btn{padding:10px 15px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}.primary{background:var(--brand);color:#fff;box-shadow:0 5px 13px #6558e833}.primary:hover{background:#5145cf;transform:translateY(-1px)}.secondary{background:#f0efff;color:#5145cf}.ghost{background:#fff;border:1px solid var(--line);color:#475166}.danger{background:#fff0f1;color:var(--red)}.small{font-size:12px;padding:7px 10px}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.heading h1{font-size:27px;letter-spacing:-.8px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow);min-width:0}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.stat-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#f0efff;color:var(--brand);font-size:17px}.stat-value{font-size:25px;font-weight:800;letter-spacing:-.8px;margin:11px 0 1px}.stat-note{font-size:12px;color:var(--muted)}.columns{grid-template-columns:minmax(0,1.5fr) minmax(280px,.9fr)}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.card-head h2{font-size:16px;margin:0}.muted{color:var(--muted)}.list{display:grid;gap:0}.expense-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.expense-row:last-child{border:0}.expense-icon{width:39px;height:39px;border-radius:12px;background:#f3f4fa;display:grid;place-items:center;font-size:18px;flex:none}.expense-info{min-width:0;flex:1}.expense-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.expense-info span{font-size:12px;color:var(--muted)}.amount{text-align:right;font-weight:750;white-space:nowrap}.amount small{display:block;font-size:11px;font-weight:500;color:var(--muted)}.member{display:flex;align-items:center;gap:10px;padding:10px 0}.member-pic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;background:#e9e7ff;color:#5a4ed0}.member-name{flex:1;font-size:13px;font-weight:650}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#f1f2f6;color:#657087}.pill.good{background:#e7f7f1;color:var(--green)}.pill.bad{background:#fff0f1;color:var(--red)}.balance-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.balance-row:last-child{border:0}.positive{color:var(--green);font-weight:750}.negative{color:var(--red);font-weight:750}.empty{text-align:center;padding:35px 12px;color:var(--muted)}.empty .big{font-size:32px;margin-bottom:8px}.tabs{display:flex;gap:6px;background:#eceef5;padding:4px;border-radius:11px}.tabs button{padding:7px 12px;border-radius:8px;background:transparent;color:#697386;font-size:12px;font-weight:700}.tabs button.active{background:#fff;color:var(--ink);box-shadow:0 2px 6px #1b254014}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:12px;font-weight:700;color:#4f5b70}.field input,.field select{width:100%;border:1px solid #dfe4ed;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--brand);box-shadow:0 0 0 3px #6558e81a}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.span2{grid-column:1/-1}.modal-backdrop{display:none;position:fixed;inset:0;background:#10142680;z-index:10;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:23px;box-shadow:0 25px 80px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{margin:0;font-size:19px}.close{background:#f1f2f6;border-radius:8px;width:32px;height:32px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.check-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.check-item{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:9px;font-size:13px}.check-item input{accent-color:var(--brand)}.settle-box{background:#f7f6ff;border:1px solid #e8e5ff;border-radius:12px;padding:14px;margin-bottom:10px}.settle-box b{display:block}.settle-box span{font-size:12px;color:var(--muted)}.settle-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}.settle-item:last-child{border:0}.settle-item button{flex:none}.group-card{display:flex;gap:14px;align-items:center}.group-emoji{width:48px;height:48px;border-radius:14px;background:#f0efff;display:grid;place-items:center;font-size:23px}.group-card .grow{flex:1}.group-card h3{margin:0;font-size:15px}.group-card p{margin:3px 0 0;color:var(--muted);font-size:12px}.group-actions{display:flex;gap:7px;flex-wrap:wrap}.notice{background:#fff8e9;border:1px solid #f5e5c4;color:#795c24;padding:12px 14px;border-radius:11px;font-size:12px;margin-top:17px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#20223a;color:#fff;padding:11px 16px;border-radius:10px;z-index:20;box-shadow:var(--shadow);transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.footer-note{font-size:11px;color:#98a1b2;text-align:center;margin-top:28px}
+@media(max-width:980px){.app{grid-template-columns:75px 1fr}.sidebar{padding:22px 10px}.brand{justify-content:center;padding:0}.brand-name,.side-label,.nav .nav-text,.sidebar-foot{display:none}.nav button{justify-content:center;padding:13px 8px}.columns{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.app{display:block}.sidebar{position:fixed;z-index:5;bottom:0;left:0;right:0;height:66px;padding:7px 12px;display:block}.brand,.side-label,.sidebar-foot{display:none}.nav{display:flex;justify-content:space-around}.nav button{display:grid;gap:0;padding:7px 12px;font-size:10px}.nav .ico{font-size:18px}.nav .nav-text{display:block;font-size:9px}.main{padding:18px 14px 90px}.heading{align-items:center}.heading h1{font-size:23px}.topbar{margin-bottom:20px}.stats{gap:9px}.card{padding:14px}.stat-value{font-size:20px}.top-actions .btn{padding:8px 10px;font-size:12px}.form-grid{grid-template-columns:1fr}.span2{grid-column:auto}.check-list{grid-template-columns:1fr 1fr}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+#authGate{position:fixed;inset:0;z-index:1000;background:#f5f7fb;display:flex;align-items:center;justify-content:center;padding:18px}
+.auth-card{width:min(440px,100%);background:white;border:1px solid #e8edf4;border-radius:20px;padding:28px;box-shadow:0 18px 55px #1b25401a}
+.auth-card h1{margin:0 0 6px;font-size:26px}.auth-card p{color:#718096;font-size:14px}
+.auth-card input{width:100%;border:1px solid #dfe4ed;border-radius:10px;padding:12px;margin:6px 0 14px}
+.auth-card label{font-size:12px;font-weight:700}.auth-tabs{display:flex;gap:8px;margin:18px 0}
+.auth-tabs button{padding:9px 14px;border-radius:9px;background:#f0efff;color:#5145cf;font-weight:700}
+.auth-tabs button.active{background:#6558e8;color:white}
+.auth-msg{font-size:13px;padding:10px;border-radius:9px;background:#fff1f2;color:#be123c;margin-top:12px;display:none}
+#authUser{font-size:12px;color:#718096;margin-right:8px}
+.admin-user-row{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #e8edf4;font-size:13px}
+.admin-user-row select{padding:7px;border:1px solid #dfe4ed;border-radius:8px}
+@media(max-width:650px){.admin-user-row{grid-template-columns:1fr 1fr}.admin-user-row>*{min-width:0}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">↗</div><span class="brand-name">ShareBill</span></div>
+  <div><div class="side-label">Không gian làm việc</div><nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span><span class="nav-text">Tổng quan</span></button>
+    <button data-page="expenses"><span class="ico">↔</span><span class="nav-text">Khoản chi</span></button>
+    <button data-page="balances"><span class="ico">◎</span><span class="nav-text">Đối soát</span></button>
+    <button data-page="members"><span class="ico">♧</span><span class="nav-text">Thành viên</span></button>
+    <button data-page="groups"><span class="ico">▤</span><span class="nav-text">Nhóm của tôi</span></button>
+    <button data-page="admin"><span class="ico">⚙</span><span class="nav-text">Quản trị</span></button>
+  </nav></div>
+  <div class="sidebar-foot"><b>Chia sẻ minh bạch</b>Mọi khoản chi đều có người trả, người tham gia và cách chia rõ ràng.</div>
+</aside>
+<main class="main">
+  <div class="topbar"><div class="crumb">Không gian của bạn / <b id="crumbName">Tổng quan</b></div><div class="top-actions"><span id="authUser"></span><button class="btn ghost small" onclick="signOut()">Đăng xuất</button><button class="btn primary" onclick="openExpense()">＋ Thêm khoản chi</button><div class="avatar" id="userAvatar">U</div></div></div>
+
+  <section class="page active" id="page-dashboard">
+    <div class="heading"><div><h1>Xin chào! 👋</h1><div class="sub">Cùng xem tình hình chi tiêu của nhóm hôm nay.</div></div><select id="dashGroup" onchange="setCurrentGroup(this.value)" style="padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff"></select></div>
+    <div class="grid stats">
+      <div class="card"><div class="stat-top">Tổng chi tiêu <span class="stat-icon">₫</span></div><div class="stat-value" id="statTotal">0 ₫</div><div class="stat-note">Tổng các khoản đã ghi nhận</div></div>
+      <div class="card"><div class="stat-top">Số khoản chi <span class="stat-icon">↗</span></div><div class="stat-value" id="statCount">0</div><div class="stat-note">Trong nhóm hiện tại</div></div>
+      <div class="card"><div class="stat-top">Thành viên <span class="stat-icon">♧</span></div><div class="stat-value" id="statMembers">0</div><div class="stat-note">Đang tham gia nhóm</div></div>
+      <div class="card"><div class="stat-top">Chưa đối soát <span class="stat-icon">◎</span></div><div class="stat-value" id="statPending">0 ₫</div><div class="stat-note">Số tiền còn cần thanh toán</div></div>
+    </div>
+    <div class="grid columns">
+      <div class="card"><div class="card-head"><h2>Khoản chi gần đây</h2><button class="btn secondary small" onclick="navigate('expenses')">Xem tất cả →</button></div><div id="recentExpenses" class="list"></div></div>
+      <div class="card"><div class="card-head"><h2>Số dư thành viên</h2><span class="pill">Nhóm hiện tại</span></div><div id="miniBalances"></div><div style="margin-top:12px"><button class="btn ghost small" onclick="navigate('balances')">Xem đối soát</button></div></div>
+    </div>
+    <div class="notice">💡 <b>Mẹo:</b> Ghi khoản chi ngay sau khi thanh toán. ShareBill tự tính phần mỗi người và số tiền cần hoàn lại để tránh nhầm lẫn.</div>
+  </section>
+
+  <section class="page" id="page-expenses">
+    <div class="heading"><div><h1>Khoản chi</h1><div class="sub">Theo dõi minh bạch ai đã trả và mỗi người cần chia bao nhiêu.</div></div><button class="btn primary" onclick="openExpense()">＋ Thêm khoản chi</button></div>
+    <div class="card"><div class="toolbar"><input id="expenseSearch" oninput="renderExpenses()" placeholder="Tìm khoản chi..." style="flex:1;min-width:170px;padding:9px 11px;border:1px solid var(--line);border-radius:9px"><select id="expenseFilter" onchange="renderExpenses()" style="padding:9px;border:1px solid var(--line);border-radius:9px"><option value="all">Tất cả khoản chi</option><option value="food">Ăn uống</option><option value="travel">Di chuyển</option><option value="stay">Lưu trú</option><option value="other">Khác</option></select><button class="btn ghost small" onclick="exportCSV()">↓ Xuất CSV</button></div><div id="expenseList"></div></div>
+  </section>
+
+  <section class="page" id="page-balances">
+    <div class="heading"><div><h1>Đối soát & thanh toán</h1><div class="sub">Tổng hợp số dư và gợi ý cách thanh toán ít giao dịch nhất.</div></div></div>
+    <div class="grid columns">
+      <div class="card"><div class="card-head"><h2>Số dư từng thành viên</h2><span class="pill">Tự động tính</span></div><div id="balanceList"></div></div>
+      <div class="card"><div class="card-head"><h2>Gợi ý thanh toán</h2><span class="pill good">Tối ưu giao dịch</span></div><div id="settlementList"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="card-head"><h2>Lịch sử thanh toán</h2><span class="muted" style="font-size:12px">Các khoản đã xác nhận</span></div><div id="paymentHistory"></div></div>
+  </section>
+
+  <section class="page" id="page-members">
+    <div class="heading"><div><h1>Thành viên</h1><div class="sub">Quản lý người tham gia và theo dõi số dư của từng người.</div></div><button class="btn primary" onclick="openMember()">＋ Thêm thành viên</button></div>
+    <div class="card"><div id="memberList"></div></div>
+  </section>
+
+  <section class="page" id="page-groups">
+    <div class="heading"><div><h1>Nhóm của tôi</h1><div class="sub">Tạo không gian riêng cho chuyến đi, bữa ăn hoặc sinh hoạt chung.</div></div><button class="btn primary" onclick="openGroup()">＋ Tạo nhóm</button></div>
+    <div class="grid" id="groupList" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div>
+    <div class="notice">Dữ liệu demo được lưu trong trình duyệt trên thiết bị này. Đây là bản MVP chạy độc lập, chưa đồng bộ nhiều thiết bị hoặc có tài khoản trực tuyến.</div>
+  </section>
+
+  <section class="page" id="page-admin">
+    <div class="heading"><div><h1>Bảng quản trị ShareBill</h1><div class="sub">Thống kê dữ liệu trên trình duyệt hiện tại và mô phỏng doanh thu.</div></div><span class="pill">ADMIN DEMO</span></div>
+    <div class="grid stats">
+      <div class="card"><div class="stat-top">Số nhóm</div><div class="stat-value" id="adminGroups">0</div></div>
+      <div class="card"><div class="stat-top">Thành viên</div><div class="stat-value" id="adminMembers">0</div></div>
+      <div class="card"><div class="stat-top">Khoản chi</div><div class="stat-value" id="adminExpenses">0</div></div>
+      <div class="card"><div class="stat-top">Tổng chi tiêu</div><div class="stat-value" id="adminTotal">0 ₫</div></div>
+    </div>
+    <div class="grid columns">
+      <div class="card"><div class="card-head"><h2>Bảng giá dự kiến</h2></div>
+        <div class="balance-row"><b>Free</b><b class="positive">0đ</b></div>
+        <div class="balance-row"><b>Premium</b><b class="positive">29.000đ/tháng</b></div>
+        <div class="balance-row"><b>Business</b><b class="positive">99.000đ/tháng</b></div>
+        <p class="muted" style="font-size:12px">Bảng giá tham khảo. Chưa tích hợp đăng ký gói hoặc thanh toán thật.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Ước tính lợi nhuận</h2></div>
+        <div class="field"><label>Tổng người dùng giả định</label><input id="demoUsers" type="number" min="0" value="1000"></div>
+        <div class="field"><label>Tỷ lệ Premium (%)</label><input id="demoRate" type="number" min="0" max="100" value="5"></div>
+        <div class="field"><label>Chi phí giả định (đ/tháng)</label><input id="demoCost" type="number" min="0" value="500000"></div>
+        <div class="stat-value" id="demoRevenue">1.450.000 ₫</div>
+        <div class="muted" style="font-size:12px">Doanh thu dự kiến mỗi tháng</div>
+        <div class="balance-row"><span>Chi phí giả định</span><b id="demoCostText">500.000 ₫</b></div>
+        <div class="balance-row"><span>Lợi nhuận dự kiến</span><b class="positive" id="demoProfit">950.000 ₫</b></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="card-head"><h2>Quản lý tài khoản</h2><span class="pill">Dữ liệu Supabase</span></div><div id="adminAccountStatus" class="muted" style="font-size:13px;margin-bottom:10px">Đang tải tài khoản...</div><div id="adminAccountList"></div></div>
+    <div class="card" style="margin-top:16px"><div class="card-head"><h2>Nhóm trong tài khoản Admin</h2></div><div id="adminGroupList"></div></div>
+    <div class="notice">Quyền Admin, gói dịch vụ và trạng thái tài khoản được lưu trong Supabase. Việc nâng cấp gói hiện do Admin gán thủ công; website chưa tích hợp cổng thanh toán tự động.</div>
+  </section>
+
+  <div class="footer-note">ShareBill · Chia tiền rõ ràng, vui vẻ dài lâu · Dữ liệu đồng bộ theo tài khoản</div>
+</main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div><div class="modal-actions" id="modalActions"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORE='sharebill_mvp_v1';
+const money=n=>new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(Math.round(n||0));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const colors=['#e9e7ff','#e3f5ed','#fff0df','#e2f0ff','#ffe8ed','#f2e8ff'];
+const initials=n=>String(n).trim().split(/\s+/).slice(-2).map(x=>x[0]).join('').toUpperCase();
+const categoryIcon={food:'🍜',travel:'🚕',stay:'🏨',other:'🧾'};
+let db,currentGroupId;
+function seed(){
+ const members=[{id:'m1',name:'Anh Bảo'},{id:'m2',name:'Minh Anh'},{id:'m3',name:'Hoàng Nam'},{id:'m4',name:'Thu Hà'}];
+ return {groups:[{id:'g1',name:'Du lịch Đà Lạt',emoji:'🏕️',created:new Date().toISOString(),members,expenses:[
+ {id:'e1',title:'Ăn tối ngày đầu',category:'food',amount:680000,payer:'m1',participants:['m1','m2','m3','m4'],date:new Date(Date.now()-86400000*2).toISOString().slice(0,10),note:'Lẩu và nước uống'},
+ {id:'e2',title:'Taxi từ bến xe',category:'travel',amount:240000,payer:'m2',participants:['m1','m2','m3','m4'],date:new Date(Date.now()-86400000*2).toISOString().slice(0,10),note:''},
+ {id:'e3',title:'Vé tham quan',category:'other',amount:360000,payer:'m3',participants:['m1','m2','m3'],date:new Date(Date.now()-86400000).toISOString().slice(0,10),note:'3 vé người lớn'}
+ ],payments:[]}],current:'g1'};
+}
+function storageKey(){return STORE+'_'+(window.currentUser?.id||'guest')}
+function loadLocalFallback(){try{db=JSON.parse(localStorage.getItem(storageKey()))||seed()}catch(e){db=seed()}if(!db.groups?.length)db=seed();currentGroupId=db.current||db.groups[0].id}
+let cloudSaveTimer=null;
+function save(){
+ db.current=currentGroupId;
+ localStorage.setItem(storageKey(),JSON.stringify(db));
+ if(window.sbClient && window.currentUser){
+  clearTimeout(cloudSaveTimer);
+  cloudSaveTimer=setTimeout(async()=>{
+   const {error}=await window.sbClient.from('user_data').upsert({user_id:window.currentUser.id,data:db,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   if(error) toast('Không thể đồng bộ dữ liệu: '+error.message);
+  },450);
+ }
+}
+function group(){return db.groups.find(g=>g.id===currentGroupId)||db.groups[0]}
+function setCurrentGroup(id){currentGroupId=id;save();renderAll()}
+function person(id){return group().members.find(m=>m.id===id)||{name:'Đã xóa',id}}
+function totals(){
+ const g=group(),paid={},owed={};g.members.forEach(m=>{paid[m.id]=0;owed[m.id]=0});
+ g.expenses.forEach(e=>{paid[e.payer]=(paid[e.payer]||0)+e.amount;const ps=e.participants?.length?e.participants:[e.payer];const share=e.amount/ps.length;ps.forEach(id=>owed[id]=(owed[id]||0)+share)});
+ (g.payments||[]).forEach(p=>{paid[p.from]=(paid[p.from]||0)+p.amount;paid[p.to]=(paid[p.to]||0)-p.amount});
+ const bal={};g.members.forEach(m=>bal[m.id]=(paid[m.id]||0)-(owed[m.id]||0));
+ return {paid,owed,bal,total:g.expenses.reduce((s,e)=>s+e.amount,0)};
+}
+function transfers(){
+ const {bal}=totals(),debtors=[],creditors=[];
+ Object.entries(bal).forEach(([id,v])=>{if(v<-.5)debtors.push({id,amount:-v});if(v>.5)creditors.push({id,amount:v})});
+ const out=[];let i=0,j=0;debtors.sort((a,b)=>b.amount-a.amount);creditors.sort((a,b)=>b.amount-a.amount);
+ while(i<debtors.length&&j<creditors.length){let x=Math.min(debtors[i].amount,creditors[j].amount);out.push({from:debtors[i].id,to:creditors[j].id,amount:x});debtors[i].amount-=x;creditors[j].amount-=x;if(debtors[i].amount<.5)i++;if(creditors[j].amount<.5)j++}
+ return out;
+}
+function renderAll(){if(!group())return;document.getElementById('crumbName').textContent=group().name;renderGroupSelect();renderDashboard();renderExpenses();renderBalances();renderMembers();renderGroups()}
+function renderGroupSelect(){document.getElementById('dashGroup').innerHTML=db.groups.map(g=>`<option value="${g.id}" ${g.id===currentGroupId?'selected':''}>${esc(g.emoji)} ${esc(g.name)}</option>`).join('')}
+function renderDashboard(){
+ const g=group(),t=totals(),pending=transfers().reduce((s,x)=>s+x.amount,0);
+ statTotal.textContent=money(t.total);statCount.textContent=g.expenses.length;statMembers.textContent=g.members.length;statPending.textContent=money(pending);
+ const recent=[...g.expenses].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+ recentExpenses.innerHTML=recent.length?recent.map(expenseRow).join(''):`<div class="empty"><div class="big">🧾</div>Chưa có khoản chi nào.<br>Thêm khoản chi đầu tiên để bắt đầu.</div>`;
+ miniBalances.innerHTML=g.members.map(m=>{let v=t.bal[m.id]||0;return `<div class="balance-row"><span>${esc(m.name)}</span><span class="${v>=0?'positive':'negative'}">${v>=0?'+':''}${money(v)}</span></div>`}).join('');
+}
+function expenseRow(e){return `<div class="expense-row"><div class="expense-icon">${categoryIcon[e.category]||'🧾'}</div><div class="expense-info"><b>${esc(e.title)}</b><span>${esc(person(e.payer).name)} đã trả · ${e.date} · ${e.participants.length} người</span></div><div class="amount">${money(e.amount)}<small>${e.participants.length?money(e.amount/e.participants.length)+'/người':''}</small></div><button class="btn danger small" title="Xóa khoản chi" onclick="deleteExpense('${e.id}')">✕</button></div>`}
+function renderExpenses(){
+ const q=(document.getElementById('expenseSearch')?.value||'').toLowerCase(),f=document.getElementById('expenseFilter')?.value||'all';
+ const arr=[...group().expenses].filter(e=>(f==='all'||e.category===f)&&e.title.toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
+ expenseList.innerHTML=arr.length?arr.map(expenseRow).join(''):`<div class="empty"><div class="big">🔎</div>Không tìm thấy khoản chi phù hợp.</div>`;
+}
+function renderBalances(){
+ const g=group(),t=totals(),tr=transfers();
+ balanceList.innerHTML=g.members.map(m=>{let v=t.bal[m.id]||0;return `<div class="balance-row"><span><b>${esc(m.name)}</b><small style="display:block;color:var(--muted)">Đã trả ${money(t.paid[m.id]||0)} · Phần chia ${money(t.owed[m.id]||0)}</small></span><span class="${v>=0?'positive':'negative'}">${v>=0?'Được nhận ':'Cần trả '}${money(Math.abs(v))}</span></div>`}).join('');
+ settlementList.innerHTML=tr.length?tr.map(x=>`<div class="settle-item"><div><b style="font-size:13px">${esc(person(x.from).name)}</b><span class="muted"> → </span><b style="font-size:13px">${esc(person(x.to).name)}</b><small style="display:block;color:var(--muted)">Thanh toán để cân bằng số dư</small></div><div style="text-align:right"><b>${money(x.amount)}</b><button class="btn secondary small" style="display:block;margin:5px 0 0 auto" onclick="recordPayment('${x.from}','${x.to}',${x.amount})">Xác nhận</button></div></div>`).join(''):`<div class="empty"><div class="big">🎉</div>Nhóm đã cân bằng! Không còn khoản cần thanh toán.</div>`;
+ const hist=(g.payments||[]).slice().reverse();
+ paymentHistory.innerHTML=hist.length?hist.map(p=>`<div class="balance-row"><span>${esc(person(p.from).name)} đã chuyển cho ${esc(person(p.to).name)}<small style="display:block;color:var(--muted)">${p.date}</small></span><b class="positive">${money(p.amount)}</b></div>`).join(''):`<div class="empty">Chưa có giao dịch thanh toán được xác nhận.</div>`;
+}
+function renderMembers(){
+ const g=group(),t=totals();
+ memberList.innerHTML=g.members.map((m,i)=>`<div class="member" style="border-bottom:1px solid var(--line)"><div class="member-pic" style="background:${colors[i%colors.length]}">${esc(initials(m.name))}</div><div class="member-name">${esc(m.name)} ${m.id===g.members[0]?.id?'<span class="pill">Thành viên đầu tiên</span>':''}</div><span class="${(t.bal[m.id]||0)>=0?'positive':'negative'}">${(t.bal[m.id]||0)>=0?'+':''}${money(t.bal[m.id]||0)}</span><button class="btn danger small" onclick="removeMember('${m.id}')" ${g.members.length<=1?'disabled':''}>Xóa</button></div>`).join('');
+}
+function renderGroups(){
+ groupList.innerHTML=db.groups.map(g=>`<div class="card"><div class="group-card"><div class="group-emoji">${esc(g.emoji||'👥')}</div><div class="grow"><h3>${esc(g.name)}</h3><p>${g.members.length} thành viên · ${g.expenses.length} khoản chi</p></div>${g.id===currentGroupId?'<span class="pill good">Đang chọn</span>':''}</div><div class="group-actions" style="margin-top:16px"><button class="btn ${g.id===currentGroupId?'secondary':'primary'} small" onclick="setCurrentGroup('${g.id}')">${g.id===currentGroupId?'Đang sử dụng':'Mở nhóm'}</button><button class="btn ghost small" onclick="deleteGroup('${g.id}')">Xóa nhóm</button></div></div>`).join('');
+}
+function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:'Tổng quan',expenses:'Khoản chi',balances:'Đối soát',members:'Thành viên',groups:'Nhóm của tôi',admin:'Quản trị'};crumbName.textContent=names[page];if(page==='expenses')renderExpenses()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{navigate(b.dataset.page);if(b.dataset.page==='admin'){location.hash='admin';renderAdmin()}}));
+function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
+function openModal(title,body,actions){modalTitle.textContent=title;modalBody.innerHTML=body;modalActions.innerHTML=actions;modalBackdrop.classList.add('show')}
+function closeModal(){modalBackdrop.classList.remove('show')}
+function openExpense(){
+ const g=group();if(g.members.length<1)return toast('Hãy thêm thành viên trước.');
+ const checks=g.members.map(m=>`<label class="check-item"><input type="checkbox" name="participant" value="${m.id}" checked> ${esc(m.name)}</label>`).join('');
+ openModal('Thêm khoản chi',`<form id="expenseForm"><div class="field"><label>Tên khoản chi *</label><input name="title" required maxlength="70" placeholder="VD: Ăn tối, tiền taxi..."></div><div class="form-grid"><div class="field"><label>Số tiền (₫) *</label><input name="amount" type="number" inputmode="numeric" min="1" step="1" required placeholder="200000"></div><div class="field"><label>Danh mục</label><select name="category"><option value="food">Ăn uống</option><option value="travel">Di chuyển</option><option value="stay">Lưu trú</option><option value="other">Khác</option></select></div><div class="field"><label>Người thanh toán</label><select name="payer">${g.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></div><div class="field"><label>Ngày chi</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}"></div></div><div class="field"><label>Chia cho những ai? (mặc định chọn tất cả)</label><div class="check-list">${checks}</div></div><div class="field"><label>Ghi chú (không bắt buộc)</label><input name="note" maxlength="120" placeholder="Thông tin bổ sung"></div><div class="notice" style="margin:0">Số tiền được chia đều cho các thành viên được chọn. Bản MVP hiện hỗ trợ chia đều.</div></form>`,`<button class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn primary" onclick="submitExpense()">Lưu khoản chi</button>`);
+}
+function submitExpense(){
+ const f=document.getElementById('expenseForm');if(!f.reportValidity())return;
+ const data=new FormData(f),participants=[...f.querySelectorAll('[name=participant]:checked')].map(x=>x.value);
+ if(!participants.length)return toast('Chọn ít nhất một người tham gia.');
+ const amount=Number(data.get('amount'));if(!Number.isFinite(amount)||amount<=0)return toast('Số tiền không hợp lệ.');
+ group().expenses.push({id:uid(),title:data.get('title').trim(),amount,category:data.get('category'),payer:data.get('payer'),participants,date:data.get('date')||new Date().toISOString().slice(0,10),note:data.get('note')});
+ save();closeModal();renderAll();toast('Đã thêm khoản chi thành công.');
+}
+function deleteExpense(id){if(!confirm('Bạn chắc chắn muốn xóa khoản chi này?'))return;group().expenses=group().expenses.filter(e=>e.id!==id);save();renderAll();toast('Đã xóa khoản chi.')}
+function openMember(){
+ openModal('Thêm thành viên',`<form id="memberForm"><div class="field"><label>Họ và tên *</label><input name="name" required maxlength="45" placeholder="Nhập tên thành viên"></div></form>`,`<button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button type="button" class="btn primary" onclick="submitMember()">Thêm thành viên</button>`);
+ const f=document.getElementById('memberForm');
+ const nameInput=f.querySelector('[name="name"]');
+ // Enter trong ô tên sẽ thêm thành viên ngay, không submit/reload trang.
+ nameInput.addEventListener('keydown',function(event){
+  if(event.key==='Enter'){
+   event.preventDefault();
+   event.stopPropagation();
+   submitMember();
+  }
+ });
+ // Dự phòng trường hợp form được submit bằng cách khác.
+ f.addEventListener('submit',function(event){
+  event.preventDefault();
+  submitMember();
+ });
+}
+function submitMember(){const f=document.getElementById('memberForm');if(!f.reportValidity())return;const name=new FormData(f).get('name').trim();if(group().members.some(m=>m.name.toLowerCase()===name.toLowerCase()))return toast('Tên thành viên đã tồn tại.');group().members.push({id:uid(),name});save();closeModal();renderAll();toast('Đã thêm thành viên.')}
+function removeMember(id){const g=group();if(g.expenses.some(e=>e.payer===id||e.participants.includes(id)))return toast('Thành viên đã có khoản chi. Không thể xóa để tránh sai lệch lịch sử.');if(!confirm('Xóa thành viên này khỏi nhóm?'))return;g.members=g.members.filter(m=>m.id!==id);save();renderAll()}
+function openGroup(){openModal('Tạo nhóm mới',`<form id="groupForm"><div class="field"><label>Tên nhóm *</label><input name="name" required maxlength="45" placeholder="VD: Ăn uống cuối tuần"></div><div class="field"><label>Biểu tượng</label><select name="emoji"><option>👥</option><option>🏕️</option><option>🍜</option><option>✈️</option><option>🏠</option><option>🎉</option></select></div><div class="field"><label>Tên bạn *</label><input name="owner" required maxlength="45" placeholder="Tên của bạn"></div></form>`,`<button class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn primary" onclick="submitGroup()">Tạo nhóm</button>`)}
+function submitGroup(){const f=document.getElementById('groupForm');if(!f.reportValidity())return;const d=new FormData(f),g={id:uid(),name:d.get('name').trim(),emoji:d.get('emoji'),created:new Date().toISOString(),members:[{id:uid(),name:d.get('owner').trim()}],expenses:[],payments:[]};db.groups.push(g);currentGroupId=g.id;save();closeModal();renderAll();navigate('dashboard');toast('Đã tạo nhóm mới.')}
+function deleteGroup(id){if(db.groups.length===1)return toast('Cần giữ lại ít nhất một nhóm.');if(!confirm('Xóa nhóm và toàn bộ dữ liệu của nhóm này?'))return;db.groups=db.groups.filter(g=>g.id!==id);if(currentGroupId===id)currentGroupId=db.groups[0].id;save();renderAll();toast('Đã xóa nhóm.')}
+function recordPayment(from,to,amount){if(!confirm(`Xác nhận ${person(from).name} đã thanh toán ${money(amount)} cho ${person(to).name}?`))return;group().payments.push({id:uid(),from,to,amount,date:new Date().toISOString().slice(0,10)});save();renderAll();toast('Đã ghi nhận thanh toán.')}
+function exportCSV(){const rows=[['Tên khoản chi','Danh mục','Số tiền','Người trả','Người tham gia','Ngày','Ghi chú'],...group().expenses.map(e=>[e.title,e.category,e.amount,person(e.payer).name,e.participants.map(id=>person(id).name).join('; '),e.date,e.note||''])];const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sharebill-khoan-chi.csv';a.click();URL.revokeObjectURL(url);toast('Đã xuất file CSV.')}
+
+function renderAdmin(){
+ const gs=db.groups||[];
+ const members=gs.reduce((s,g)=>s+(g.members||[]).length,0);
+ const expenses=gs.reduce((s,g)=>s+(g.expenses||[]).length,0);
+ const total=gs.reduce((s,g)=>s+(g.expenses||[]).reduce((a,e)=>a+Number(e.amount||0),0),0);
+ document.getElementById('adminGroups').textContent=gs.length;
+ document.getElementById('adminMembers').textContent=members;
+ document.getElementById('adminExpenses').textContent=expenses;
+ document.getElementById('adminTotal').textContent=money(total);
+ document.getElementById('adminGroupList').innerHTML=gs.length?gs.map(g=>`<div class="balance-row"><span><b>${esc(g.emoji||'👥')} ${esc(g.name)}</b><small style="display:block;color:var(--muted)">${g.members.length} thành viên · ${g.expenses.length} khoản chi</small></span><b>${money(g.expenses.reduce((s,e)=>s+Number(e.amount||0),0))}</b></div>`).join(''):'<div class="empty">Chưa có nhóm nào.</div>';
+ const calc=()=>{
+  const users=Math.max(0,Number(document.getElementById('demoUsers').value)||0);
+  const rate=Math.min(100,Math.max(0,Number(document.getElementById('demoRate').value)||0));
+  const cost=Math.max(0,Number(document.getElementById('demoCost').value)||0);
+  const revenue=Math.round(users*rate/100*29000);
+  document.getElementById('demoRevenue').textContent=money(revenue);
+  document.getElementById('demoCostText').textContent=money(cost);
+  document.getElementById('demoProfit').textContent=money(revenue-cost);
+ };
+ ['demoUsers','demoRate','demoCost'].forEach(id=>document.getElementById(id).oninput=calc);
+ calc();
+}
+function applyHashRoute(){
+ const route=location.hash.replace('#','');
+ if(route==='admin'){navigate('admin');renderAdmin()}
+ else if(route==='user'){navigate('dashboard')}
+}
+window.addEventListener('hashchange',applyHashRoute);
+
+
+// --- Đăng nhập, phân quyền và đồng bộ dữ liệu qua Supabase ---
+const SB_URL = "https://zsxrxwajyquwtrhwcurg.supabase.co";
+const SB_ANON_KEY = "sb_publishable_wZOIYMnpfYnNdZvQnMZgmg_bsFfPDFy";
+window.sbClient = null;
+window.currentUser = null;
+window.currentProfile = null;
+let authMode = 'login';
+
+function showAuthGate(){
+ let gate=document.getElementById('authGate');
+ if(!gate){
+  gate=document.createElement('div');gate.id='authGate';
+  gate.innerHTML=`<div class="auth-card">
+   <div class="brand" style="padding:0;color:#6558e8;margin-bottom:18px"><span class="logo">↗</span> ShareBill</div>
+   <h1 id="authTitle">Đăng nhập</h1><p>Đăng nhập để đồng bộ nhóm và khoản chi trên mọi thiết bị.</p>
+   <div class="auth-tabs"><button id="authLoginTab" class="active" type="button">Đăng nhập</button><button id="authSignupTab" type="button">Tạo tài khoản</button></div>
+   <form id="sharebillAuthForm">
+    <div id="authNameWrap" style="display:none"><label>HỌ VÀ TÊN</label><input id="authName" maxlength="60" placeholder="Tên hiển thị"></div>
+    <label>EMAIL</label><input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+    <label>MẬT KHẨU</label><input id="authPassword" type="password" minlength="8" required autocomplete="current-password" placeholder="Ít nhất 8 ký tự">
+    <button class="btn primary" id="authSubmit" type="submit" style="width:100%;justify-content:center">Đăng nhập</button>
+   </form><div id="authError" class="auth-msg"></div>
+   <p style="font-size:11px;margin-top:18px">Dữ liệu được lưu trên Supabase. Tài khoản Admin phải được cấp quyền từ bảng quản trị, không thể tự đăng ký quyền Admin.</p>
+  </div>`;
+  document.body.appendChild(gate);
+  document.getElementById('authLoginTab').onclick=()=>setAuthMode('login');
+  document.getElementById('authSignupTab').onclick=()=>setAuthMode('signup');
+  document.getElementById('sharebillAuthForm').onsubmit=submitAuth;
+ }
+ gate.style.display='flex';
+}
+function setAuthMode(mode){
+ authMode=mode;
+ document.getElementById('authTitle').textContent=mode==='signup'?'Tạo tài khoản':'Đăng nhập';
+ document.getElementById('authNameWrap').style.display=mode==='signup'?'block':'none';
+ document.getElementById('authSubmit').textContent=mode==='signup'?'Đăng ký':'Đăng nhập';
+ document.getElementById('authLoginTab').classList.toggle('active',mode==='login');
+ document.getElementById('authSignupTab').classList.toggle('active',mode==='signup');
+ document.getElementById('authError').style.display='none';
+}
+function authError(message){const el=document.getElementById('authError');el.textContent=message;el.style.display='block'}
+async function submitAuth(e){
+ e.preventDefault();
+ const email=document.getElementById('authEmail').value.trim();
+ const password=document.getElementById('authPassword').value;
+ try{
+  let result;
+  if(authMode==='signup'){
+   result=await sbClient.auth.signUp({email,password,options:{data:{full_name:document.getElementById('authName').value.trim()}}});
+   if(result.error)throw result.error;
+   if(!result.data.session){authError('Đăng ký thành công. Hãy xác nhận email trong hộp thư rồi đăng nhập.');return;}
+  }else{
+   result=await sbClient.auth.signInWithPassword({email,password});
+   if(result.error)throw result.error;
+  }
+  await startApp();
+ }catch(err){authError(err.message||'Không thể xác thực tài khoản.')}
+}
+async function signOut(){if(!sbClient)return;await sbClient.auth.signOut();window.currentUser=null;window.currentProfile=null;document.querySelector('.app').style.display='none';showAuthGate()}
+async function startApp(){
+ const {data:{user}}=await sbClient.auth.getUser();
+ if(!user){document.querySelector('.app').style.display='none';showAuthGate();return;}
+ const {data:profile,error:pErr}=await sbClient.from('profiles').select('*').eq('id',user.id).single();
+ if(pErr||!profile){alert('Không đọc được hồ sơ tài khoản. Hãy chạy supabase-setup.sql.');await sbClient.auth.signOut();showAuthGate();return;}
+ if(!profile.is_active){alert('Tài khoản đã bị khóa.');await sbClient.auth.signOut();showAuthGate();return;}
+ window.currentUser=user;window.currentProfile=profile;
+ document.querySelector('.app').style.display='';
+ document.getElementById('authGate')?.remove();
+ document.getElementById('authUser').textContent=profile.email+' · '+profile.plan+(profile.role==='admin'?' · Admin':'');
+ document.getElementById('userAvatar').textContent=(profile.full_name||profile.email||'U').charAt(0).toUpperCase();
+ if(profile.role!=='admin'){
+  document.querySelector('[data-page="admin"]').style.display='none';
+  document.querySelector('a[href="#admin"]')?.remove();
+ }else{
+  document.querySelector('[data-page="admin"]').style.display='';
+ }
+ const {data:saved,error}=await sbClient.from('user_data').select('data').eq('user_id',user.id).maybeSingle();
+ if(error){alert('Lỗi tải dữ liệu: '+error.message);return;}
+ if(saved?.data){db=saved.data;if(!db.groups?.length)db=seed();currentGroupId=db.current||db.groups[0].id;}
+ else {loadLocalFallback();await sbClient.from('user_data').upsert({user_id:user.id,data:db});}
+ renderAll();applyHashRoute();
+ if(profile.role==='admin')await renderAdminAccounts();
+}
+async function renderAdminAccounts(){
+ if(window.currentProfile?.role!=='admin')return;
+ const status=document.getElementById('adminAccountStatus'),list=document.getElementById('adminAccountList');
+ const {data:users,error}=await sbClient.from('profiles').select('id,email,full_name,role,plan,is_active,created_at').order('created_at',{ascending:false});
+ if(error){status.textContent='Không tải được tài khoản: '+error.message;return;}
+ status.textContent='Tổng số tài khoản: '+users.length;
+ list.innerHTML='';
+ users.forEach(u=>{
+  const row=document.createElement('div');row.className='admin-user-row';
+  const info=document.createElement('div');info.innerHTML='<b></b><div class="muted"></div>';info.querySelector('b').textContent=u.email;info.querySelector('.muted').textContent=u.full_name||'Chưa có tên';
+  const plan=document.createElement('select');['Free','Premium','Business'].forEach(v=>{let o=document.createElement('option');o.value=v;o.textContent=v;plan.appendChild(o)});plan.value=u.plan;
+  const state=document.createElement('span');state.textContent=u.is_active?'Đang hoạt động':'Đã khóa';state.className=u.is_active?'positive':'negative';
+  const actions=document.createElement('div');actions.style.display='flex';actions.style.gap='5px';actions.style.flexWrap='wrap';
+  const saveBtn=document.createElement('button');saveBtn.className='btn primary small';saveBtn.textContent='Lưu gói';saveBtn.onclick=async()=>{
+   const {error}=await sbClient.from('profiles').update({plan:plan.value}).eq('id',u.id);
+   if(error)toast('Không cập nhật được: '+error.message);else {toast('Đã cập nhật gói.');if(u.id===currentUser.id){currentProfile.plan=plan.value;document.getElementById('authUser').textContent=currentProfile.email+' · '+currentProfile.plan+' · Admin';}}
+  };
+  const lockBtn=document.createElement('button');lockBtn.className='btn ghost small';lockBtn.textContent=u.is_active?'Khóa':'Mở khóa';lockBtn.onclick=async()=>{
+   if(u.id===currentUser.id)return toast('Không thể khóa tài khoản Admin đang sử dụng.');
+   const {error}=await sbClient.from('profiles').update({is_active:!u.is_active}).eq('id',u.id);
+   if(error)toast('Không cập nhật được: '+error.message);else renderAdminAccounts();
+  };
+  actions.append(saveBtn,lockBtn);row.append(info,plan,state,actions);list.appendChild(row);
+ });
+}
+async function bootShareBill(){
+ if(SB_URL.startsWith('YOUR_')||SB_ANON_KEY.startsWith('YOUR_')){
+  document.querySelector('.app').style.display='none';showAuthGate();authError('Cần hoàn tất cấu hình Supabase theo file README.md trước khi sử dụng.');return;
+ }
+ sbClient=window.supabase.createClient(SB_URL,SB_ANON_KEY);
+ document.querySelector('.app').style.display='none';showAuthGate();
+ const {data:{session}}=await sbClient.auth.getSession();
+ if(session)await startApp();
+ sbClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){window.currentUser=null;document.querySelector('.app').style.display='none';showAuthGate();}});
+}
+bootShareBill();
+</script>
+</body>
+</html>
